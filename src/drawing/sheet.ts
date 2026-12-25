@@ -51,14 +51,13 @@ export class Sheet {
 
   print(title: string, height: number) {
     const { width, palette } = this
-    const size = `width="${width}" height="${height}"`
     const plates = INKS.map((ink) => group(this.plates[ink].join(''), `class="ink ${ink}" fill="${palette[ink]}"`))
     return [
-      `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}" ${size} preserveAspectRatio="none">`,
+      `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}"`,
+      ` width="${width}" height="${height}" preserveAspectRatio="none">`,
       `<title>${title}</title>`,
       `<style>.ink{mix-blend-mode:${palette.blend}}${this.wander ? wanderStyles(this.wander) : ''}</style>`,
       `<defs>${this.definitions.join('')}</defs>`,
-      `<rect ${size} fill="${palette.paper}"/>`,
       ...this.background,
       ...plates,
       group(this.keys.join(''), `fill="${palette.key}"`),

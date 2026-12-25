@@ -10,7 +10,8 @@ export interface Palette extends Record<Ink | 'paper' | 'key', string> {
 
 export const INKS: readonly Ink[] = ['c', 'm', 'y']
 
+// The pictures have no background of their own, so the paper is the page of GitHub in each theme.
 export const PALETTES: readonly Palette[] = [
-  { mode: 'light', c: '#18a0f5', m: '#ff3378', y: '#ffd23b', paper: '#f6f4ef', key: '#17161c', blend: 'multiply' },
-  { mode: 'dark', c: '#3366ff', m: '#22dd5f', y: '#ff5f24', paper: '#000000', key: '#ffffff', blend: 'screen' },
+  { mode: 'light', c: '#18a0f5', m: '#ff3378', y: '#ffd23b', paper: '#ffffff', key: '#17161c', blend: 'multiply' },
+  { mode: 'dark', c: '#3366ff', m: '#22dd5f', y: '#ff5f24', paper: '#0d1117', key: '#ffffff', blend: 'screen' },
 ]
